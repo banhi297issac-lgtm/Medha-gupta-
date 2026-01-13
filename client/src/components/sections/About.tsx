@@ -1,116 +1,93 @@
 import { motion } from "framer-motion";
-import aboutImage from "@assets/generated_images/meditation_hands_close_up.png";
-import featureImage from "@assets/generated_images/yoga_instructor_teaching.png";
+import aboutImage from "@assets/generated_images/yoga_pose_with_green_half-circle_background.png";
 import { Button } from "@/components/ui/button";
-import { Check } from "lucide-react";
+import { ArrowUpRight, Users, Zap } from "lucide-react";
 
 export function About() {
   return (
-    <section id="about" className="py-24 bg-secondary/10">
+    <section id="about" className="py-24 bg-white overflow-hidden">
       <div className="container mx-auto px-6">
-        {/* First Block */}
-        <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          {/* Left Column - Image with geometric shapes */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="relative"
+            className="relative flex justify-center lg:justify-start"
           >
-            <div className="aspect-[4/5] rounded-t-full overflow-hidden relative z-10">
+            <div className="relative w-full max-w-[600px]">
               <img
                 src={aboutImage}
-                alt="Meditation hands"
-                className="w-full h-full object-cover"
+                alt="Yoga practitioner"
+                className="relative z-10 w-full h-auto"
               />
-            </div>
-            {/* Decorative circle */}
-            <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/20 rounded-full -z-0 blur-2xl" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-primary font-medium tracking-widest text-sm uppercase mb-3 block">About Us</span>
-            <h2 className="text-4xl md:text-5xl font-serif font-medium mb-6 text-foreground leading-tight">
-              Transforming Lives Through <br/> Yoga And Meditation
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 font-light leading-relaxed">
-              We believe that yoga is more than just a physical practice; it is a journey of self-discovery and transformation. Our studio provides a sanctuary where you can disconnect from the noise of the world and reconnect with yourself.
-            </p>
-            
-            <ul className="space-y-4 mb-8">
-              {[
-                "Expert instructors with years of experience",
-                "Peaceful, nature-inspired studio environment",
-                "Holistic approach to wellness and mindfulness"
-              ].map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-foreground/80">
-                  <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                    <Check size={14} />
-                  </div>
-                  {item}
-                </li>
-              ))}
-            </ul>
-
-            <Button className="rounded-full px-8 h-12 bg-primary text-primary-foreground hover:bg-primary/90">
-              Read More
-            </Button>
-          </motion.div>
-        </div>
-
-        {/* Second Block */}
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="order-2 md:order-1"
-          >
-            <span className="text-primary font-medium tracking-widest text-sm uppercase mb-3 block">Experience Excellence</span>
-            <h2 className="text-4xl md:text-5xl font-serif font-medium mb-6 text-foreground leading-tight">
-              Unlock Wellness Through <br/> Unique Yoga Practices
-            </h2>
-            <p className="text-muted-foreground text-lg mb-8 font-light leading-relaxed">
-              Our unique approach combines ancient wisdom with modern understanding of the body. Whether you are a beginner or an advanced practitioner, we have a path for you.
-            </p>
-            
-            <div className="grid grid-cols-2 gap-8 mb-8">
-              <div>
-                <h4 className="font-serif text-3xl font-bold text-primary mb-2">15+</h4>
-                <p className="text-sm text-muted-foreground uppercase tracking-wide">Years Experience</p>
+              
+              {/* Vertical "ABOUT US" text */}
+              <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-12 rotate-90 origin-center hidden xl:block">
+                <span className="text-[120px] font-bold text-gray-100 uppercase tracking-widest whitespace-nowrap">
+                  ABOUT US
+                </span>
               </div>
-              <div>
-                <h4 className="font-serif text-3xl font-bold text-primary mb-2">5k+</h4>
-                <p className="text-sm text-muted-foreground uppercase tracking-wide">Happy Members</p>
+            </div>
+          </motion.div>
+
+          {/* Right Column - Content */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:pl-12"
+          >
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-primary">
+                 <img src="https://api.iconify.design/solar:lotus-bold-duotone.svg" className="w-4 h-4" alt="lotus" />
+              </div>
+              <span className="text-primary font-medium tracking-widest text-sm uppercase">About Us</span>
+            </div>
+
+            <h2 className="text-5xl md:text-6xl font-serif font-medium mb-8 text-foreground leading-tight">
+              Transforming lives through <br/>
+              <span className="text-primary/60 italic font-normal">yoga and meditation</span>
+            </h2>
+
+            <p className="text-muted-foreground text-lg mb-12 font-light leading-relaxed max-w-xl">
+              Discover inner peace and well-being through yoga Our practice combines physical movement, mindfulness, and breathing techniques to help you achieve balance, reduce stress, and foster personal growth.
+            </p>
+
+            <div className="space-y-10 mb-12">
+              <div className="flex gap-6 items-start">
+                <div className="w-14 h-14 rounded-full bg-accent/30 flex items-center justify-center shrink-0">
+                  <Users className="text-primary w-7 h-7" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-serif font-medium mb-2">Community Support and Encouragement</h4>
+                  <p className="text-muted-foreground font-light leading-relaxed">
+                    Foster a sense of belonging with our supportive community. Share your journey, exchange experiences.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex gap-6 items-start">
+                <div className="w-14 h-14 rounded-full bg-accent/30 flex items-center justify-center shrink-0">
+                  <Zap className="text-primary w-7 h-7" />
+                </div>
+                <div>
+                  <h4 className="text-xl font-serif font-medium mb-2">Enhanced Physical Flexibility and Strength</h4>
+                  <p className="text-muted-foreground font-light leading-relaxed">
+                    Foster a sense of belonging with our supportive community. Share your journey, exchange experiences.
+                  </p>
+                </div>
               </div>
             </div>
 
-            <Button variant="outline" className="rounded-full px-8 h-12 border-primary text-primary hover:bg-primary/5">
-              View Schedule
+            <Button className="rounded-md px-8 h-14 bg-[#3d4a3e] text-white hover:bg-[#2d3a2e] flex items-center gap-3 group">
+              More About Us 
+              <ArrowUpRight className="w-5 h-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </Button>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative order-1 md:order-2"
-          >
-             <div className="aspect-square rounded-full overflow-hidden relative z-10 border-8 border-background shadow-xl">
-              <img
-                src={featureImage}
-                alt="Yoga teaching"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            {/* Decorative background shape */}
-             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/5 rounded-full -z-0" />
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
+
