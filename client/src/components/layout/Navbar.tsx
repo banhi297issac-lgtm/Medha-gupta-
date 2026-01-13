@@ -32,11 +32,9 @@ export function Navbar() {
       )}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <Link href="/">
-          <a className="text-2xl font-serif font-bold text-foreground flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-sans text-sm">R</span>
-            Restraint
-          </a>
+        <Link href="/" className="text-2xl font-serif font-bold text-foreground flex items-center gap-2">
+          <span className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-sans text-sm">R</span>
+          Restraint
         </Link>
 
         {/* Desktop Nav */}
