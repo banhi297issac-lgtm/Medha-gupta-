@@ -1,4 +1,7 @@
 import { Button } from "@/components/ui/button";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import { toast } from "sonner";
 import {
   Facebook,
   Instagram,
@@ -9,6 +12,30 @@ import {
 } from "lucide-react";
 
 export function Footer() {
+  const [email, setEmail] = useState("");
+
+  const newsletterMutation = useMutation({
+    mutationFn: async (email: string) => {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.message || "Failed to subscribe");
+      }
+      return res.json();
+    },
+    onSuccess: () => {
+      toast.success("Thank you for subscribing!");
+      setEmail("");
+    },
+    onError: (error: Error) => {
+      toast.error(error.message);
+    },
+  });
+
   return (
     <footer className="bg-primary text-primary-foreground pt-20 pb-10">
       <div className="container mx-auto px-6">
@@ -119,29 +146,34 @@ export function Footer() {
             <p className="text-primary-foreground/70 font-light mb-4">
               Subscribe for yoga tips and inspiration.
             </p>
-            <div className="flex flex-col gap-3">
+            <form 
+              className="flex flex-col gap-3"
+              onSubmit={(e) => {
+                e.preventDefault();
+                newsletterMutation.mutate(email);
+              }}
+            >
               <input
                 type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Your email address"
                 className="bg-primary-foreground/10 border border-primary-foreground/20 rounded-md px-4 py-2 text-primary-foreground placeholder:text-primary-foreground/40 focus:outline-none focus:border-accent"
               />
-              <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                Subscribe
+              <Button 
+                type="submit"
+                disabled={newsletterMutation.isPending}
+                className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+              >
+                {newsletterMutation.isPending ? "Subscribing..." : "Subscribe"}
               </Button>
-            </div>
+            </form>
           </div>
         </div>
 
         <div className="border-t border-primary-foreground/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/60 font-light">
           <p>© 2026 Medha Gupta. All rights reserved.</p>
-          {/* <div className="flex gap-6">
-            <a href="#" className="hover:text-accent">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-accent">
-              Terms of Service
-            </a>
-          </div> */}
         </div>
       </div>
     </footer>
