@@ -46,14 +46,28 @@ export function WhatWeDo() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12 mb-12">
               {[
-                "Mindful Movement For Balance",
-                "Guided Meditation For Clarity",
-                "Personalized Wellness Programs",
-                "Yoga For Every Skill Level"
+                { text: "Mindful Movement For Balance", icon: "https://api.iconify.design/solar:walking-bold.svg" },
+                { text: "Guided Meditation For Clarity", icon: "https://api.iconify.design/solar:moon-sleep-bold.svg" },
+                { text: "Personalized Wellness Programs", icon: "https://api.iconify.design/solar:heart-bold.svg" },
+                { text: "Yoga For Every Skill Level", icon: "https://api.iconify.design/solar:stretching-bold.svg" }
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  <span className="text-muted-foreground font-light">{item}</span>
+                  <div className="w-5 h-5 bg-primary/20 rounded-full flex items-center justify-center">
+                    <div 
+                      className="w-3 h-3 bg-primary" 
+                      style={{ 
+                        maskImage: `url("${item.icon}")`, 
+                        maskRepeat: 'no-repeat', 
+                        maskPosition: 'center', 
+                        maskSize: 'contain', 
+                        WebkitMaskImage: `url("${item.icon}")`, 
+                        WebkitMaskRepeat: 'no-repeat', 
+                        WebkitMaskPosition: 'center', 
+                        WebkitMaskSize: 'contain' 
+                      }} 
+                    />
+                  </div>
+                  <span className="text-muted-foreground font-light">{item.text}</span>
                 </div>
               ))}
             </div>
