@@ -22,9 +22,9 @@ export function About() {
                 className="relative z-10 w-full h-auto"
               />
               
-              {/* Vertical "ABOUT US" text */}
+              {/* Vertical "ABOUT US" text with outline style */}
               <div className="absolute top-1/2 right-0 -translate-y-1/2 translate-x-12 rotate-90 origin-center hidden xl:block">
-                <span className="text-[120px] font-bold text-gray-100 uppercase tracking-widest whitespace-nowrap">
+                <span className="text-[120px] font-bold text-transparent stroke-gray-200 stroke-1 uppercase tracking-widest whitespace-nowrap" style={{ WebkitTextStroke: '1px #e5e7eb' }}>
                   ABOUT US
                 </span>
               </div>
