@@ -28,13 +28,20 @@ export function Navbar() {
     <nav
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        scrolled ? "bg-background/90 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
+        scrolled
+          ? "bg-white text-black backdrop-blur-md shadow-sm py-4 text-black "
+          : "bg-transparent py-6 text-black",
       )}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-serif font-bold text-foreground flex items-center gap-2">
-          <span className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-sans text-sm">R</span>
-          Restraint
+        <Link
+          href="/"
+          className="text-3xl font-serif font-bold text-foreground flex items-center gap-2 text-primary"
+        >
+          <span className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-sans text-sm">
+            M
+          </span>
+          Medha Gupta
         </Link>
 
         {/* Desktop Nav */}
@@ -43,12 +50,15 @@ export function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+              className="text-md font-medium  hover:text-primary transition-colors text-black"
             >
               {link.name}
             </a>
           ))}
-          <Button variant="default" className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-6">
+          <Button
+            variant="default"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-6"
+          >
             Book Now
           </Button>
         </div>
