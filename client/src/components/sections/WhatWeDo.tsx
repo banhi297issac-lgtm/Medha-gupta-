@@ -30,7 +30,7 @@ export function WhatWeDo() {
           >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-primary">
-                <img src="https://api.iconify.design/solar:lotus-bold-duotone.svg" className="w-4 h-4" alt="lotus" />
+                <div className="w-4 h-4 bg-primary" style={{ maskImage: 'url("https://api.iconify.design/solar:lotus-bold-duotone.svg")', maskRepeat: 'no-repeat', maskPosition: 'center', maskSize: 'contain', WebkitMaskImage: 'url("https://api.iconify.design/solar:lotus-bold-duotone.svg")', WebkitMaskRepeat: 'no-repeat', WebkitMaskPosition: 'center', WebkitMaskSize: 'contain' }} />
               </div>
               <span className="text-primary font-medium tracking-widest text-sm uppercase">What We Do</span>
             </div>

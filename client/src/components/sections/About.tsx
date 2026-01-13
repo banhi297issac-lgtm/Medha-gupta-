@@ -175,18 +175,10 @@ export function About() {
             className="lg:pl-12"
           >
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-6 h-6 flex items-center justify-center">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5 text-[#b5a77f]"
-                  fill="currentColor"
-                >
-                  <path d="M12 2C11.5 2 11 2.19 10.59 2.59L2.59 10.59C1.8 11.37 1.8 12.63 2.59 13.41L10.59 21.41C11.37 22.2 12.63 22.2 13.41 21.41L21.41 13.41C22.2 12.63 22.2 11.37 21.41 10.59L13.41 2.59C13 2.19 12.5 2 12 2M12 4L20 12L12 20L4 12L12 4Z" />
-                </svg>
+              <div className="w-6 h-6 rounded-full bg-accent/20 flex items-center justify-center text-primary">
+                <div className="w-4 h-4 bg-primary" style={{ maskImage: 'url("https://api.iconify.design/solar:lotus-bold-duotone.svg")', maskRepeat: 'no-repeat', maskPosition: 'center', maskSize: 'contain', WebkitMaskImage: 'url("https://api.iconify.design/solar:lotus-bold-duotone.svg")', WebkitMaskRepeat: 'no-repeat', WebkitMaskPosition: 'center', WebkitMaskSize: 'contain' }} />
               </div>
-              <span className="text-[#b5a77f] font-medium tracking-widest text-sm uppercase">
-                About Us
-              </span>
+              <span className="text-primary font-medium tracking-widest text-sm uppercase">About Us</span>
             </div>
 
             <h2 className="text-4xl md:text-5xl font-serif font-normal mb-6 text-foreground leading-tight">
